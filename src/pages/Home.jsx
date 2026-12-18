@@ -4,8 +4,11 @@ import {
   ArrowRight,
   BadgeCheck,
   Clock3,
+  Headphones,
   Laptop,
   MapPin,
+  MessageCircle,
+  PhoneCall,
   ShieldCheck,
   Smartphone,
   Sparkles,
@@ -13,53 +16,25 @@ import {
   Wrench,
   ChevronLeft,
   ChevronRight,
-  Headphones,
 } from 'lucide-react'
 import Reveal from '../components/Reveal'
 import SectionHeading from '../components/SectionHeading'
 import ProductCard from '../components/ProductCard'
-import { stats } from '../data/site'
+import { stats, business } from '../data/site'
 import { brands, testimonials } from '../data/services'
 import { featuredProducts } from '../data/products'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
 
 const values = [
-  {
-    icon: Sparkles,
-    title: 'Our Vision',
-    text: 'To be the go-to, single-stop shop for everything related to after-sales care of your devices.',
-  },
-  {
-    icon: Wrench,
-    title: 'Our Mission',
-    text: 'Reimagine after-sales service by bringing expert technicians and customers together through technology.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Our Values',
-    text: 'Trust and transparency, every time. Expert care for every device that walks through our door.',
-  },
+  { icon: Sparkles, title: 'Our Vision', text: 'To be the go-to, single-stop shop for everything related to after-sales care of your devices.' },
+  { icon: Wrench, title: 'Our Mission', text: 'Reimagine after-sales service by bringing expert technicians and customers together with honest, transparent care.' },
+  { icon: ShieldCheck, title: 'Our Values', text: 'Trust and transparency, every time. Expert care for every device that walks through our door.' },
 ]
 
 const quickServices = [
-  {
-    icon: Smartphone,
-    title: 'Mobile Repair',
-    text: 'Screens, batteries, software and more — fixed right the first time.',
-    image: '/assets/service-1.jpg',
-  },
-  {
-    icon: Headphones,
-    title: 'Mobile Sales',
-    text: 'Latest smartphones and genuine accessories at competitive prices.',
-    image: '/assets/service-2.jpg',
-  },
-  {
-    icon: Laptop,
-    title: 'Laptop Service',
-    text: 'Hardware upgrades, display fixes and software support you can trust.',
-    image: '/assets/service-3.jpg',
-  },
+  { icon: Smartphone, title: 'Mobile Repair', text: 'Screens, batteries, software and more — fixed right the first time.' },
+  { icon: Laptop, title: 'Laptop Service', text: 'Hardware upgrades, display fixes and software support you can trust.' },
+  { icon: Headphones, title: 'Accessories & Sales', text: 'Genuine accessories and quality devices at honest prices.' },
 ]
 
 const reasons = [
@@ -69,33 +44,39 @@ const reasons = [
   { icon: Sparkles, title: 'Honest pricing', text: 'Clear estimates before any work begins. No surprises.' },
 ]
 
+const visitCards = [
+  { icon: MapPin, title: 'Visit the shop', text: business.address, action: { label: 'Open in maps', href: business.mapLink } },
+  { icon: Clock3, title: 'Working hours', text: 'Mon - Sat, 10:00 AM - 6:00 PM. Sunday closed.' },
+  { icon: PhoneCall, title: 'Call or WhatsApp', text: business.phone, action: { label: 'Chat on WhatsApp', href: business.phoneHref } },
+]
+
 export default function Home() {
   useDocumentTitle('')
   const [activeTestimonial, setActiveTestimonial] = useState(0)
-
   const next = () => setActiveTestimonial((value) => (value + 1) % testimonials.length)
   const prev = () => setActiveTestimonial((value) => (value - 1 + testimonials.length) % testimonials.length)
 
   return (
     <>
-      <section className="hero" style={{ backgroundImage: "linear-gradient(115deg, rgba(7,13,30,.94) 0%, rgba(7,13,30,.78) 45%, rgba(225,29,72,.55) 100%), url('/eduford_img/banner.jpg')" }}>
+      <section className="hero">
+        <div className="hero__bg" aria-hidden="true">
+          <span className="hero__blob hero__blob--a" />
+          <span className="hero__blob hero__blob--b" />
+          <span className="hero__grid" />
+        </div>
         <div className="container hero__inner">
           <div className="hero__content">
-            <span className="hero__eyebrow"><span className="pulse-dot" /> Now offering laptop service</span>
+            <span className="hero__eyebrow"><span className="pulse-dot" /> Trusted mobile & laptop service in Kutteripattu</span>
             <h1>
-              Your devices, <span>back to their best.</span>
+              Fast, honest repairs.<span>Devices you can rely on.</span>
             </h1>
             <p>
-              From cracked screens to battery trouble, our expert technicians bring your phones and laptops
-              back to life — quickly, honestly, and with a warranty you can count on.
+              Cracked screen, weak battery, or a laptop that won’t cooperate? Selva Mobile brings your devices
+              back to life with skilled technicians, clear pricing, and a 90-day repair warranty.
             </p>
             <div className="hero__actions">
-              <Link to="/appointment" className="btn btn--primary btn--lg">
-                Book an appointment <ArrowRight size={18} />
-              </Link>
-              <Link to="/services" className="btn btn--outline btn--lg">
-                Explore services
-              </Link>
+              <Link to="/appointment" className="btn btn--primary btn--lg">Book an appointment <ArrowRight size={18} /></Link>
+              <a href={business.phoneHref} target="_blank" rel="noreferrer" className="btn btn--outline btn--lg"><MessageCircle size={18} /> WhatsApp us</a>
             </div>
             <div className="hero__trust">
               <span><BadgeCheck size={17} /> 5+ years experience</span>
@@ -103,7 +84,33 @@ export default function Home() {
               <span><MapPin size={17} /> Kutteripattu</span>
             </div>
           </div>
+
+          <div className="hero__panel">
+            <div className="hero-card">
+              <div className="hero-card__top">
+                <span className="hero-card__icon"><Smartphone size={28} /></span>
+                <div>
+                  <strong>Walk in or book ahead</strong>
+                  <p>Free estimate before repair</p>
+                </div>
+              </div>
+              <ul className="hero-card__list">
+                <li><BadgeCheck size={16} /> Screen & display replacement</li>
+                <li><BadgeCheck size={16} /> Battery & charging issues</li>
+                <li><BadgeCheck size={16} /> Laptop service & upgrades</li>
+                <li><BadgeCheck size={16} /> Data backup & recovery</li>
+              </ul>
+              <a href={business.phoneHref} target="_blank" rel="noreferrer" className="hero-card__phone">
+                <PhoneCall size={18} />
+                <span>
+                  <small>Call / WhatsApp</small>
+                  <strong>{business.phone}</strong>
+                </span>
+              </a>
+            </div>
+          </div>
         </div>
+
         <div className="hero__stats">
           <div className="container hero__stats-inner">
             {stats.map((stat) => (
@@ -118,11 +125,7 @@ export default function Home() {
 
       <section className="section section--light">
         <div className="container">
-          <SectionHeading
-            eyebrow="Who we are"
-            title="Service built on trust"
-            subtitle="A dedicated team of specialists keeping you connected, one repair at a time."
-          />
+          <SectionHeading eyebrow="Who we are" title="Service built on trust" subtitle="A dedicated team of specialists keeping you connected, one repair at a time." />
           <div className="grid grid--3">
             {values.map((item, index) => (
               <Reveal className="value-card" key={item.title} delay={index * 100}>
@@ -137,25 +140,14 @@ export default function Home() {
 
       <section className="section">
         <div className="container">
-          <SectionHeading
-            eyebrow="What we do"
-            title="Everything your device needs"
-            subtitle="Repairs, sales and upgrades — all under one roof."
-          />
+          <SectionHeading eyebrow="What we do" title="Everything your device needs" subtitle="Repairs, sales and upgrades — all under one roof." />
           <div className="grid grid--3">
             {quickServices.map((service, index) => (
-              <Reveal className="quick-service" key={service.title} delay={index * 100}>
-                <div className="quick-service__media">
-                  <img src={service.image} alt={service.title} loading="lazy" />
-                  <span className="quick-service__icon"><service.icon size={22} /></span>
-                </div>
-                <div className="quick-service__body">
-                  <h3>{service.title}</h3>
-                  <p>{service.text}</p>
-                  <Link to="/services" className="text-link">
-                    Learn more <ArrowRight size={16} />
-                  </Link>
-                </div>
+              <Reveal className="quick-service quick-service--simple" key={service.title} delay={index * 100}>
+                <span className="quick-service__icon-badge"><service.icon size={28} /></span>
+                <h3>{service.title}</h3>
+                <p>{service.text}</p>
+                <Link to="/services" className="text-link">Learn more <ArrowRight size={16} /></Link>
               </Reveal>
             ))}
           </div>
@@ -164,26 +156,16 @@ export default function Home() {
 
       <section className="section section--light">
         <div className="container">
-          <SectionHeading
-            eyebrow="Visit us"
-            title="Our shop"
-            subtitle="Drop in for a free estimate — we’ll tell you exactly what your device needs."
-          />
-          <div className="grid grid--3 gallery-grid">
-            <Reveal className="gallery-card">
-              <img src="/eduford_img/Shop1.jpg" alt="Inside Selva Mobile shop" loading="lazy" />
-              <div className="gallery-card__overlay"><h3>Quick service & all accessories in one place</h3></div>
-            </Reveal>
-            <Reveal className="gallery-card" delay={100}>
-              <img src="/eduford_img/shop2.jpg" alt="Technician at work" loading="lazy" />
-              <div className="gallery-card__overlay"><h3>Expert support, friendly service, fair prices</h3></div>
-            </Reveal>
-            <Reveal className="gallery-card" delay={200}>
-              <img src="/eduford_img/shop4.jpg" alt="Selva Mobile storefront" loading="lazy" />
-              <div className="gallery-card__overlay">
-                <h3>No. 03 Rettanai Road, Kutteripattu, Tamil Nadu</h3>
-              </div>
-            </Reveal>
+          <SectionHeading eyebrow="Visit us" title="Easy to reach, ready to help" subtitle="Drop in for a free estimate or message us before you visit." />
+          <div className="grid grid--3">
+            {visitCards.map((card, index) => (
+              <Reveal className="visit-card" key={card.title} delay={index * 90}>
+                <span className="visit-card__icon"><card.icon size={24} /></span>
+                <h3>{card.title}</h3>
+                <p>{card.text}</p>
+                {card.action && <a href={card.action.href} target="_blank" rel="noreferrer" className="text-link">{card.action.label} <ArrowRight size={16} /></a>}
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -191,12 +173,7 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <div className="section-heading-row">
-            <SectionHeading
-              align="left"
-              eyebrow="Popular picks"
-              title="Featured products"
-              subtitle="Genuine accessories, hand-picked for quality and value."
-            />
+            <SectionHeading align="left" eyebrow="Popular picks" title="Featured products" subtitle="Genuine accessories, hand-picked for quality and value." />
             <Link to="/products" className="btn btn--ghost">View all products <ArrowRight size={17} /></Link>
           </div>
           <div className="grid grid--4">
@@ -237,7 +214,7 @@ export default function Home() {
               </div>
               <p>"{testimonials[activeTestimonial].quote}"</p>
               <div className="testimonial-card__author">
-                <img src={testimonials[activeTestimonial].image} alt={testimonials[activeTestimonial].name} />
+                <span className="testimonial-avatar">{testimonials[activeTestimonial].initials}</span>
                 <div>
                   <h4>{testimonials[activeTestimonial].name}</h4>
                   <span>Verified customer</span>
@@ -248,12 +225,7 @@ export default function Home() {
           </div>
           <div className="slider-dots">
             {testimonials.map((item, index) => (
-              <button
-                key={item.name}
-                className={index === activeTestimonial ? 'is-active' : ''}
-                onClick={() => setActiveTestimonial(index)}
-                aria-label={`Show testimonial ${index + 1}`}
-              />
+              <button key={item.name} className={index === activeTestimonial ? 'is-active' : ''} onClick={() => setActiveTestimonial(index)} aria-label={`Show testimonial ${index + 1}`} />
             ))}
           </div>
         </div>
@@ -264,10 +236,7 @@ export default function Home() {
           <p className="brands-section__title">Brands we service</p>
           <div className="brand-track">
             {[...brands, ...brands].map((brand, index) => (
-              <div className="brand-item" key={`${brand.name}-${index}`}>
-                <img src={brand.image} alt={brand.name} loading="lazy" />
-                <span>{brand.name}</span>
-              </div>
+              <div className="brand-pill" key={`${brand}-${index}`}>{brand}</div>
             ))}
           </div>
         </div>

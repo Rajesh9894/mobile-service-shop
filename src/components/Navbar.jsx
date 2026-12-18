@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, Phone, ShoppingBag, X } from 'lucide-react'
+import { Menu, Phone, ShoppingBag, Wrench, X } from 'lucide-react'
 import { navLinks } from '../data/site'
 import { useCart } from '../context/CartContext'
 
@@ -32,7 +32,11 @@ export default function Navbar() {
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
       <div className="container nav-inner">
         <Link to="/" className="brand" aria-label="Selva Mobile home">
-          <img src="/assets/Logo-1.png" alt="Selva Mobile" />
+          <span className="brand__mark"><Wrench size={20} /></span>
+          <span className="brand__text">
+            <strong>Selva Mobile</strong>
+            <small>Sales & Service</small>
+          </span>
         </Link>
 
         <nav className={`nav-menu ${open ? 'is-open' : ''}`} aria-label="Main navigation">

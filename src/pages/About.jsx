@@ -27,17 +27,20 @@ export default function About() {
       <PageHeader
         title="About Us"
         subtitle="A small team with a big commitment: keeping you connected, honestly and affordably."
-        image="/assets/back.jpg"
       />
 
       <section className="section">
         <div className="container">
           <div className="split-section">
             <Reveal className="split-section__media">
-              <img src="/assets/about-0.jpg" alt="Our team at work" loading="lazy" />
-              <div className="split-section__badge">
-                <BadgeCheck size={22} />
-                <div><strong>5+ years</strong><span>of trusted service</span></div>
+              <div className="about-image-panel">
+                <div className="about-image-panel__icon"><Wrench size={44} /></div>
+                <h3>Selva Mobile</h3>
+                <p>Mobile & Laptop Service • Kutteripattu</p>
+                <div className="about-image-panel__badge">
+                  <BadgeCheck size={22} />
+                  <div><strong>5+ years</strong><span>of trusted service</span></div>
+                </div>
               </div>
             </Reveal>
             <Reveal className="split-section__content" delay={100}>

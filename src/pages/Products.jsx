@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Search, SlidersHorizontal, X } from 'lucide-react'
+import { ArrowRight, Search, ShieldCheck, SlidersHorizontal, X } from 'lucide-react'
 import PageHeader from '../components/PageHeader'
 import ProductCard from '../components/ProductCard'
 import Reveal from '../components/Reveal'
@@ -40,7 +40,6 @@ export default function Products() {
       <PageHeader
         title="Products"
         subtitle="Genuine cases, chargers, audio gear and more — hand-picked for quality."
-        image="/eduford_img/banner.jpg"
       />
 
       <section className="section">
@@ -113,22 +112,25 @@ export default function Products() {
         <div className="container">
           <div className="offer-card">
             <div className="offer-card__media">
-              <img src="/assets/exclusive-1.png" alt="Galaxy projector" loading="lazy" />
+              <div className="offer-visual">
+                <ShieldCheck size={72} />
+                <span>Genuine accessories</span>
+              </div>
             </div>
             <div className="offer-card__body">
-              <span className="eyebrow">Exclusive at Selva Mobile</span>
-              <h2>Galaxy Projector</h2>
+              <span className="eyebrow">Why buy from us</span>
+              <h2>Quality you can feel. Prices you can trust.</h2>
               <p>
-                Bring the universe into your room. A 360° rotating astronaut projects a dreamy starry sky
-                with adjustable arms and multiple nebula effects.
+                Every accessory we sell is checked for quality and fit. Not sure what’s right for your device?
+                We’ll help you pick the best option.
               </p>
               <ul>
-                <li>360° magnetic rotating head</li>
-                <li>Adjustable, poseable astronaut</li>
-                <li>Multiple nebula and starlight modes</li>
+                <li>Genuine, tested accessories</li>
+                <li>Honest pricing with no hidden charges</li>
+                <li>Friendly guidance for your model</li>
               </ul>
-              <a className="btn btn--primary" href="https://wa.me/917200634255?text=I%27m%20interested%20in%20the%20Galaxy%20Projector" target="_blank" rel="noreferrer">
-                Buy now <ArrowRight size={17} />
+              <a className="btn btn--primary" href="https://wa.me/917200634255?text=Hi%20Selva%20Mobile%2C%20I%20need%20help%20choosing%20an%20accessory" target="_blank" rel="noreferrer">
+                Ask on WhatsApp <ArrowRight size={17} />
               </a>
             </div>
           </div>

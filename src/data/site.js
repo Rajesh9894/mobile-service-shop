@@ -23,17 +23,9 @@ export const navLinks = [
 ]
 
 export const socialLinks = [
-  { label: 'WhatsApp', href: business.phoneHref, icon: '/assets/icon-1.png' },
-  {
-    label: 'Facebook',
-    href: 'https://www.facebook.com/donselva.donselva.1',
-    icon: '/assets/icon-2.png',
-  },
-  {
-    label: 'Instagram',
-    href: 'https://www.instagram.com/selva_mobile_03',
-    icon: '/assets/icon-3.png',
-  },
+  { label: 'WhatsApp', href: business.phoneHref },
+  { label: 'Facebook', href: 'https://www.facebook.com/donselva.donselva.1' },
+  { label: 'Instagram', href: 'https://www.instagram.com/selva_mobile_03' },
 ]
 
 export const stats = [

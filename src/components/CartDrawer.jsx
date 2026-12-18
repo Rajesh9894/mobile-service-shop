@@ -40,7 +40,7 @@ export default function CartDrawer() {
             <div className="cart-items">
               {items.map((item) => (
                 <div className="cart-item" key={item.id}>
-                  <img src={item.image} alt={item.name} />
+                  <div className="cart-item__icon"><ShoppingBag size={18} /></div>
                   <div className="cart-item__info">
                     <h4>{item.name}</h4>
                     <strong>₹{(item.price * item.quantity).toLocaleString('en-IN')}</strong>

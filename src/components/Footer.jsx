@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Clock, Heart, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, Clock, Heart, Mail, MapPin, Phone, Wrench } from 'lucide-react'
 import { business, navLinks, socialLinks } from '../data/site'
 import { useToast } from '../context/ToastContext'
 
@@ -18,7 +18,13 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div className="footer-brand">
-            <img src="/assets/Logo-1.png" alt="Selva Mobile" />
+            <div className="footer-brand__logo">
+              <span className="brand__mark"><Wrench size={20} /></span>
+              <span className="brand__text">
+                <strong>Selva Mobile</strong>
+                <small>Sales & Service</small>
+              </span>
+            </div>
             <p>
               Your one-stop shop for expert mobile and laptop repairs, genuine accessories and honest,
               friendly service since day one.
@@ -26,7 +32,7 @@ export default function Footer() {
             <div className="social-row">
               {socialLinks.map((social) => (
                 <a key={social.label} href={social.href} target="_blank" rel="noreferrer" aria-label={social.label}>
-                  <img src={social.icon} alt="" />
+                  {social.label}
                 </a>
               ))}
             </div>

@@ -1,22 +1,27 @@
 import { Link } from 'react-router-dom'
 import {
+  BadgeCheck,
   BatteryCharging,
   CalendarCheck,
   Clock3,
   DatabaseBackup,
   Droplets,
+  Headphones,
+  Layers,
   MonitorSmartphone,
+  PenTool,
   PlugZap,
   ScanSearch,
   Smartphone,
   Sparkles,
+  Tablet,
   ToggleRight,
   Truck,
   Wrench,
-} from 'lucide-react'
+} from 'lucide-react' 
 import PageHeader from '../components/PageHeader'
 import SectionHeading from '../components/SectionHeading'
-import ServiceCard from '../components/ServiceCard'
+
 import Reveal from '../components/Reveal'
 import { customizationServices, popularRepairs, repairServices, salesServices } from '../data/services'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
@@ -31,6 +36,12 @@ const iconMap = {
   PlugZap,
   MonitorSmartphone,
   Wrench,
+  BadgeCheck,
+  Headphones,
+  Sparkles,
+  PenTool,
+  Layers,
+  Tablet,
 }
 
 const bookingPerks = [
@@ -47,7 +58,6 @@ export default function Services() {
       <PageHeader
         title="Our Services"
         subtitle="Professional repairs, honest advice and quality parts for every device."
-        image="/eduford_img/banner.jpg"
       />
 
       <section className="section">
@@ -62,11 +72,8 @@ export default function Services() {
               const Icon = iconMap[service.icon] || Wrench
               return (
                 <Reveal className="repair-card" key={service.id} delay={(index % 3) * 80}>
-                  <div className="repair-card__media">
-                    <img src={service.image} alt={service.title} loading="lazy" />
-                    <span className="repair-card__icon"><Icon size={24} /></span>
-                  </div>
-                  <div className="repair-card__body">
+                  <div className="repair-card__top">
+                    <span className="repair-card__badge"><Icon size={24} /></span>
                     <h3>{service.title}</h3>
                     <p>{service.description}</p>
                     <Link to="/appointment" className="text-link">Book this service <span aria-hidden>→</span></Link>
@@ -83,13 +90,12 @@ export default function Services() {
           <SectionHeading eyebrow="Sales" title="New, used & accessories" subtitle="Great devices at honest prices, checked by our technicians." />
           <div className="grid grid--3">
             {salesServices.map((service, index) => (
-              <ServiceCard
-                key={service.title}
-                {...service}
-                delay={index * 80}
-                linkLabel="Enquire about this"
-                to="/contact"
-              />
+              <Reveal className="sales-card" key={service.title} delay={index * 80}>
+                {(() => { const Icon = iconMap[service.icon] || Sparkles; return <span className="sales-card__icon"><Icon size={28} /></span> })()}
+                <h3>{service.title}</h3>
+                <p>{service.description}</p>
+                <Link to="/contact" className="text-link">Enquire about this <span aria-hidden>→</span></Link>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -100,13 +106,14 @@ export default function Services() {
           <SectionHeading eyebrow="Make it yours" title="Customization" subtitle="Personal touches that make your device unmistakably yours." />
           <div className="grid grid--2">
             {customizationServices.map((service, index) => (
-              <ServiceCard
-                key={service.title}
-                {...service}
-                delay={index * 100}
-                linkLabel="Ask about custom options"
-                to="/contact"
-              />
+              <Reveal className="sales-card sales-card--wide" key={service.title} delay={index * 100}>
+                {(() => { const Icon = iconMap[service.icon] || Sparkles; return <span className="sales-card__icon"><Icon size={28} /></span> })()}
+                <div>
+                  <h3>{service.title}</h3>
+                  <p>{service.description}</p>
+                  <Link to="/contact" className="text-link">Ask about custom options <span aria-hidden>→</span></Link>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -118,7 +125,7 @@ export default function Services() {
           <div className="popular-grid">
             {popularRepairs.map((repair, index) => (
               <Reveal className="popular-item" key={repair.title} delay={index * 70}>
-                <img src={repair.image} alt={repair.title} loading="lazy" />
+                {(() => { const Icon = iconMap[repair.icon] || Wrench; return <span className="popular-item__icon"><Icon size={28} /></span> })()}
                 <span>{repair.title}</span>
               </Reveal>
             ))}
