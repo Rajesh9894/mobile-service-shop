@@ -4,6 +4,7 @@ import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
 import CartDrawer from './components/CartDrawer'
+import WhatsAppFloat from './components/WhatsAppFloat'
 import { CartProvider } from './context/CartContext'
 import { ToastProvider } from './context/ToastContext'
 import Home from './pages/Home'
@@ -41,6 +42,7 @@ export default function App() {
         </main>
         <Footer />
         <BackToTop />
+        <WhatsAppFloat />
         <CartDrawer />
       </CartProvider>
     </ToastProvider>

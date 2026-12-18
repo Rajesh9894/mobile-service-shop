@@ -16,20 +16,7 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
-        <div className="footer-cta">
-          <div>
-            <span className="eyebrow eyebrow--light">Need a quick repair?</span>
-            <h2>Walk in or book a service slot today.</h2>
-          </div>
-          <div className="footer-cta__actions">
-            <a className="btn btn--primary" href={business.phoneHref} target="_blank" rel="noreferrer">
-              <Phone size={17} /> WhatsApp Us
-            </a>
-            <Link className="btn btn--outline-light" to="/appointment">Book Appointment</Link>
-          </div>
-        </div>
-
-        <div className="footer-grid">
+        <div className="footer-main">
           <div className="footer-brand">
             <div className="footer-brand__logo">
               <span className="brand__mark"><Wrench size={20} /></span>
@@ -38,12 +25,12 @@ export default function Footer() {
                 <small>Sales & Service</small>
               </span>
             </div>
-            <p>
-              Expert mobile and laptop repairs, genuine accessories, and honest service you can trust in Kutteripattu.
+            <p className="footer-brand__about">
+              Trusted mobile and laptop repair shop in Kutteripattu. Quality service, genuine parts, and honest pricing.
             </p>
-            <div className="social-row">
+            <div className="footer-socials">
               {socialLinks.map((social) => (
-                <a key={social.label} href={social.href} target="_blank" rel="noreferrer" aria-label={social.label}>
+                <a key={social.label} href={social.href} target="_blank" rel="noreferrer" className="footer-social-link">
                   {social.label}
                 </a>
               ))}
@@ -51,8 +38,8 @@ export default function Footer() {
           </div>
 
           <div className="footer-col">
-            <h3>Quick Links</h3>
-            <ul>
+            <h4>Quick Links</h4>
+            <ul className="footer-links">
               {navLinks.map((link) => (
                 <li key={link.to}>
                   <Link to={link.to}>{link.label}</Link>
@@ -62,51 +49,53 @@ export default function Footer() {
           </div>
 
           <div className="footer-col">
-            <h3>Contact</h3>
+            <h4>Contact</h4>
             <ul className="footer-contact">
               <li>
-                <Phone size={17} />
+                <span className="footer-contact__icon"><Phone size={16} /></span>
                 <div>
                   <a href={`tel:${business.phone.replace(/\s+/g, '')}`}>{business.phone}</a>
-                  <span className="footer-contact__hint">Call or WhatsApp</span>
+                  <span>Call / WhatsApp</span>
                 </div>
               </li>
               <li>
-                <Mail size={17} />
+                <span className="footer-contact__icon"><Mail size={16} /></span>
                 <a href={`mailto:${business.email}`}>{business.email}</a>
               </li>
               <li>
-                <MapPin size={17} />
-                <a href={business.mapLink} target="_blank" rel="noreferrer">
-                  {business.address}
-                </a>
-              </li>
-              <li>
-                <Clock size={17} />
-                <span>{business.hours}</span>
+                <span className="footer-contact__icon"><MapPin size={16} /></span>
+                <a href={business.mapLink} target="_blank" rel="noreferrer">{business.address}</a>
               </li>
             </ul>
           </div>
 
           <div className="footer-col">
-            <h3>Service Updates</h3>
-            <p className="footer-note">Get repair tips and offers. No spam.</p>
+            <h4>Opening Hours</h4>
+            <div className="footer-hours">
+              <div className="footer-hours__row">
+                <Clock size={16} />
+                <div>
+                  <strong>Mon - Sat</strong>
+                  <span>10:00 AM - 6:00 PM</span>
+                </div>
+              </div>
+              <p className="footer-hours__note">Sunday closed</p>
+            </div>
             <form className="newsletter" onSubmit={handleSubscribe}>
-              <input type="email" name="email" placeholder="Your email address" aria-label="Email address" required />
-              <button type="submit" aria-label="Subscribe">
-                <ArrowRight size={18} />
-              </button>
+              <label htmlFor="footer-email" className="newsletter__label">Get service updates</label>
+              <div className="newsletter__row">
+                <input id="footer-email" type="email" name="email" placeholder="Email address" aria-label="Email address" required />
+                <button type="submit" aria-label="Subscribe">
+                  <ArrowRight size={18} />
+                </button>
+              </div>
             </form>
-            <p className="footer-note footer-note--small">By subscribing, you agree to receive occasional updates from us.</p>
           </div>
         </div>
 
         <div className="footer-bottom">
           <p>© {new Date().getFullYear()} {business.fullName}. All rights reserved.</p>
-          <p className="footer-bottom__meta">
-            <span>Fast. Honest. Reliable.</span>
-            <span className="footer-heart"><Heart size={14} fill="currentColor" /> Kutteripattu</span>
-          </p>
+          <p className="footer-bottom__right">Made with <Heart size={14} fill="currentColor" /> in Kutteripattu</p>
         </div>
       </div>
     </footer>

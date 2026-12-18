@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
-import { Menu, Phone, ShoppingBag, Wrench, X } from 'lucide-react'
-import { navLinks } from '../data/site'
+import { Clock3, MapPin, Menu, Phone, ShoppingBag, Wrench, X } from 'lucide-react'
+import { business, navLinks } from '../data/site'
 import { useCart } from '../context/CartContext'
 
 export default function Navbar() {
@@ -30,6 +30,18 @@ export default function Navbar() {
 
   return (
     <header className={`site-header ${scrolled ? 'is-scrolled' : ''}`}>
+      <div className="topbar">
+        <div className="container topbar__inner">
+          <div className="topbar__left">
+            <a href={`tel:${business.phone.replace(/\s+/g, '')}`}><Phone size={14} /> {business.phone}</a>
+            <span><Clock3 size={14} /> {business.hours}</span>
+          </div>
+          <div className="topbar__right">
+            <a href={business.mapLink} target="_blank" rel="noreferrer"><MapPin size={14} /> Kutteripattu, Tamil Nadu</a>
+            <span>Free estimate • 90-day warranty</span>
+          </div>
+        </div>
+      </div>
       <div className="container nav-inner">
         <Link to="/" className="brand" aria-label="Selva Mobile home">
           <span className="brand__mark"><Wrench size={20} /></span>
