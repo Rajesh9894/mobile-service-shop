@@ -10,8 +10,8 @@ import { useToast } from '../context/ToastContext'
 const emptyForm = { name: '', number: '', email: '', message: '' }
 
 const supportCards = [
-  { icon: Headphones, title: 'Round-the-clock support', text: 'Reach us on WhatsApp or phone whenever you need a hand.' },
-  { icon: Wrench, title: 'Repairs that last', text: 'Quality parts, careful testing and a 90-day repair warranty.' },
+  { icon: Headphones, title: 'Quick response', text: 'Call or WhatsApp us during business hours for fast support and repair guidance.' },
+  { icon: Wrench, title: 'Repairs you can trust', text: 'Quality parts, careful testing, and a 90-day warranty on eligible repairs.' },
 ]
 
 export default function Contact() {
@@ -70,24 +70,24 @@ export default function Contact() {
   const contactItems = [
     {
       icon: Phone,
-      label: 'Give us a call',
+      label: 'Call or WhatsApp',
       lines: [business.phone, business.hours],
       href: business.phoneHref,
-      action: 'Chat on WhatsApp',
+      action: 'Message on WhatsApp',
     },
     {
       icon: Mail,
-      label: 'Drop us an email',
+      label: 'Email us',
       lines: [business.email, 'We usually reply within a few hours.'],
       href: `mailto:${business.email}`,
-      action: 'Send an email',
+      action: 'Send email',
     },
     {
       icon: MapPin,
       label: 'Visit the shop',
       lines: [business.address],
       href: business.mapLink,
-      action: 'Open in maps',
+      action: 'Open in Maps',
     },
     {
       icon: Clock3,
@@ -101,7 +101,6 @@ export default function Contact() {
       <PageHeader
         title="Contact Us"
         subtitle="Questions, quotes or just want to say hello? We’d love to hear from you."
-        image="/eduford_img/banner.jpg"
       />
 
       <section className="section section--compact">

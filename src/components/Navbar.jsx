@@ -58,7 +58,7 @@ export default function Navbar() {
             ))}
           </ul>
           <a className="btn btn--primary nav-phone" href="https://wa.me/917200634255" target="_blank" rel="noreferrer">
-            <Phone size={16} /> Call Now
+            <Phone size={16} /> WhatsApp
           </a>
         </nav>
 

@@ -16,6 +16,19 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="container">
+        <div className="footer-cta">
+          <div>
+            <span className="eyebrow eyebrow--light">Need a quick repair?</span>
+            <h2>Walk in or book a service slot today.</h2>
+          </div>
+          <div className="footer-cta__actions">
+            <a className="btn btn--primary" href={business.phoneHref} target="_blank" rel="noreferrer">
+              <Phone size={17} /> WhatsApp Us
+            </a>
+            <Link className="btn btn--outline-light" to="/appointment">Book Appointment</Link>
+          </div>
+        </div>
+
         <div className="footer-grid">
           <div className="footer-brand">
             <div className="footer-brand__logo">
@@ -26,8 +39,7 @@ export default function Footer() {
               </span>
             </div>
             <p>
-              Your one-stop shop for expert mobile and laptop repairs, genuine accessories and honest,
-              friendly service since day one.
+              Expert mobile and laptop repairs, genuine accessories, and honest service you can trust in Kutteripattu.
             </p>
             <div className="social-row">
               {socialLinks.map((social) => (
@@ -50,13 +62,14 @@ export default function Footer() {
           </div>
 
           <div className="footer-col">
-            <h3>Get In Touch</h3>
+            <h3>Contact</h3>
             <ul className="footer-contact">
               <li>
                 <Phone size={17} />
-                <a href={business.phoneHref} target="_blank" rel="noreferrer">
-                  {business.phone}
-                </a>
+                <div>
+                  <a href={`tel:${business.phone.replace(/\s+/g, '')}`}>{business.phone}</a>
+                  <span className="footer-contact__hint">Call or WhatsApp</span>
+                </div>
               </li>
               <li>
                 <Mail size={17} />
@@ -77,22 +90,23 @@ export default function Footer() {
 
           <div className="footer-col">
             <h3>Service Updates</h3>
-            <p className="footer-note">Tips, offers and repair updates. No spam, ever.</p>
+            <p className="footer-note">Get repair tips and offers. No spam.</p>
             <form className="newsletter" onSubmit={handleSubscribe}>
-              <input type="email" placeholder="Your email address" aria-label="Email address" required />
+              <input type="email" name="email" placeholder="Your email address" aria-label="Email address" required />
               <button type="submit" aria-label="Subscribe">
                 <ArrowRight size={18} />
               </button>
             </form>
+            <p className="footer-note footer-note--small">By subscribing, you agree to receive occasional updates from us.</p>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <p>
-            © {new Date().getFullYear()} {business.fullName}. Made with <Heart size={14} fill="currentColor" /> in
-            Kutteripattu.
+          <p>© {new Date().getFullYear()} {business.fullName}. All rights reserved.</p>
+          <p className="footer-bottom__meta">
+            <span>Fast. Honest. Reliable.</span>
+            <span className="footer-heart"><Heart size={14} fill="currentColor" /> Kutteripattu</span>
           </p>
-          <p>Fast. Honest. Reliable.</p>
         </div>
       </div>
     </footer>

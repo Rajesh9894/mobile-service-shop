@@ -106,7 +106,6 @@ export default function Appointment() {
       <PageHeader
         title="Book an Appointment"
         subtitle="Tell us what your device needs and we’ll confirm your slot within 24 hours."
-        image="/eduford_img/banner.jpg"
       />
 
       <section className="section">
